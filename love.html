@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>给你的一封表白信</title>
+<title>刘怡晗我喜欢你</title>
 
 <style>
 
@@ -11,7 +11,6 @@ body{
     background:#ffdde1;
     font-family:Arial;
     text-align:center;
-    overflow:hidden;
 }
 
 h1{
@@ -23,17 +22,16 @@ h1{
 #text{
     font-size:24px;
     margin-top:30px;
-    color:#333;
 }
 
 button{
-    margin-top:40px;
     padding:12px 30px;
     font-size:18px;
-    background:#ff4b5c;
-    color:white;
+    margin:15px;
     border:none;
     border-radius:8px;
+    background:#ff4b5c;
+    color:white;
 }
 
 .heart{
@@ -53,15 +51,27 @@ button{
 
 <body>
 
-<h1>❤️ 我有话想对你说 ❤️</h1>
+<h1>❤️ 刘怡晗我喜欢你 ❤️</h1>
 
 <div id="text"></div>
 
-<button onclick="showLove()">点我一下</button>
+<div>
+
+<button onclick="yes()">我愿意 ❤️</button>
+
+<button onclick="think()">让我想想 🤔</button>
+
+<button onclick="again()">再点一次 💕</button>
+
+<button onclick="love()">其实我也喜欢你 😳</button>
+
+<button onclick="hug()">抱抱 🤗</button>
+
+</div>
 
 <script>
 
-let message="遇见你之后，我才知道什么是心动。我喜欢你 ❤️";
+let message="刘怡晗，其实我喜欢你很久了，希望你能看到这句话 ❤️";
 
 let i=0;
 
@@ -75,11 +85,25 @@ function type(){
 
 type();
 
-
-function showLove(){
-    alert("刘怡晗其实我喜欢你很久了 ❤️");
+function yes(){
+    alert("太好了！我会一直对你好 ❤️");
 }
 
+function think(){
+    alert("没关系，我可以等你 😊");
+}
+
+function again(){
+    alert("多点几次会有惊喜哦 💕");
+}
+
+function love(){
+    alert("真的吗！！我超级开心 ❤️");
+}
+
+function hug(){
+    alert("抱抱你 🤗");
+}
 
 function createHeart(){
 
@@ -88,7 +112,6 @@ function createHeart(){
     heart.innerHTML="❤️";
 
     heart.style.left=Math.random()*100+"vw";
-
     heart.style.fontSize=(Math.random()*20+10)+"px";
 
     document.body.appendChild(heart);
