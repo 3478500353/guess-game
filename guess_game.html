@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>猜数字小游戏</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+  input { width: 60px; font-size: 16px; }
+  button { font-size: 16px; padding: 5px 10px; }
+  #history { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>猜数字小游戏（1-100）</h1>
+<p>请输入你的猜测：</p>
+<input type="number" id="guess" min="1" max="100">
+<button onclick="checkGuess()">猜！</button>
+
+<p id="result"></p>
+
+<h3>历史猜测：</h3>
+<ul id="history"></ul>
+
+<script>
+let num = Math.floor(Math.random() * 100) + 1; // 生成1-100随机数
+let count = 0;
+let guesses = [];
+
+function checkGuess() {
+    let input = document.getElementById('guess');
+    let guess = Number(input.value);
+    count++;
+
+    if (!guess || guess < 1 || guess > 100) {
+        alert("请输入1到100的数字！");
+        return;
+    }
+
+    guesses.push(guess);
+    let result = document.getElementById('result');
+    let history = document.getElementById('history');
+
+    if (guess > num) {
+        result.innerText = "大了";
+    } else if (guess < num) {
+        result.innerText = "小了";
+    } else {
+        result.innerText = "恭喜猜对了！你一共猜了 " + count + " 次。";
+    }
+
+    // 更新历史
+    history.innerHTML = guesses.map((v,i) => `<li>第${i+1}次: ${v}</li>`).join('');
+    input.value = '';
+    input.focus();
+}
+</script>
+
+</body>
+</html>
